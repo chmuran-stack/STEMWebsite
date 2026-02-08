@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="STEM Classroom — Welcome page for students and families (Grades 3–8)." />
+  <title>STEM Classroom | Welcome</title>
+
+  <!-- Tailwind via CDN (single-file convenience) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config: accessible white/blue base + orange/green accents
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: {
+              50:  "#F2F8FF",
+              100: "#E6F2FF",
+              200: "#BFE0FF",
+              300: "#87C2FF",
+              400: "#4EA3FF",
+              500: "#1E86FF",
+              600: "#0B69D6",
+              700: "#0753AA",
+              800: "#063F7F",
+              900: "#052E5C"
+            },
+            accentOrange: {
+              50:  "#FFF4E8",
+              100: "#FFE6C7",
+              200: "#FFD19A",
+              300: "#FFB95F",
+              400: "#FF9C2D",
+              500: "#F57C00",
+              600: "#D86700",
+              700: "#B05400",
+              800: "#884200",
+              900: "#5F2F00"
+            },
+            accentGreen: {
+              50:  "#E9FFF2",
+              100: "#CCFFE3",
+              200: "#9DFFC7",
+              300: "#5CFFA3",
+              400: "#2DEB7E",
+              500: "#12C763",
+              600: "#0EA854",
+              700: "#0C8846",
+              800: "#0A6B38",
+              900: "#064A26"
+            }
+          },
+          boxShadow: {
+            soft: "0 10px 30px rgba(2, 44, 78, 0.12)",
+            lift: "0 18px 50px rgba(2, 44, 78, 0.18)"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Tiny helper for skip-link focus */
+    .skip-link:focus { transform: translateY(0); }
+  </style>
+</head>
+
+<body class="bg-ocean-50 text-slate-900 antialiased">
+  <!-- Skip to content (accessibility) -->
+  <a href="#content"
+     class="skip-link fixed left-4 top-4 z-50 -translate-y-24 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-ocean-800 shadow-soft ring-2 ring-ocean-200 focus:outline-none">
+    Skip to main content
+  </a>
+
+  <!-- Background decorations -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-ocean-200/60 blur-3xl"></div>
+    <div class="absolute top-10 -right-24 h-80 w-80 rounded-full bg-accentOrange-200/55 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-accentGreen-200/55 blur-3xl"></div>
+
+    <!-- playful dots -->
+    <div class="absolute inset-x-0 top-0 h-72 opacity-50"
+         style="background-image: radial-gradient(rgba(7,83,170,0.18) 1px, transparent 1px); background-size: 18px 18px;"></div>
+  </div>
+
+  <!-- Sticky Header / Nav -->
+  <header class="sticky top-0 z-40 border-b border-ocean-100 bg-white/80 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="group inline-flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-2xl bg-ocean-100 ring-2 ring-ocean-200">
+          <!-- simple STEM icon -->
+          <svg class="h-6 w-6 text-ocean-700" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 20a5 5 0 0 1 0-10h10a5 5 0 1 1 0 10H7Z" stroke="currentColor" stroke-width="2" />
+            <path d="M9 10V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9 14h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <div class="text-sm font-extrabold tracking-wide text-ocean-800">
+            STEM Classroom
+          </div>
+          <div class="text-xs font-medium text-slate-600">
+            Grades 3–8 • Build • Code • Create
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden items-center gap-2 md:flex" aria-label="Primary navigation">
+        <a class="navlink" href="#about">About</a>
+        <a class="navlink" href="#grades">Grades</a>
+        <a class="navlink" href="#projects">Projects</a>
+        <a class="navlink" href="#routines">Routines</a>
+        <a class="navlink" href="#safety">Safety</a>
+        <a class="navlink" href="#resources">Resources</a>
+        <a class="navlink" href="#families">Families</a>
+        <a class="navlink" href="#links">STEM Links</a>
+        <a class="navlink" href="#contact">Contact</a>
+
+        <button id="jumpBtn"
+          class="ml-2 rounded-xl bg-ocean-700 px-4 py-2 text-sm font-semibold text-white shadow-soft hover:bg-ocean-800 focus:outline-none focus:ring-4 focus:ring-ocean-200">
+          Jump to Section
+        </button>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button id="menuBtn"
+        class="inline-flex items-center gap-2 rounded-xl border border-ocean-200 bg-white px-3 py-2 text-sm font-semibold text-ocean-800 shadow-soft hover:bg-ocean-50 focus:outline-none focus:ring-4 focus:ring-ocean-200 md:hidden"
+        aria-expanded="false"
+        aria-controls="mobileMenu">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Menu
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden border-t border-ocean-100 bg-white/95 backdrop-blur md:hidden">
+      <nav class="mx-auto max-w-6xl px-4 py-3 sm:px-6" aria-label="Mobile navigation">
+        <div class="grid grid-cols-2 gap-2">
+          <a class="navlink block" href="#about">About</a>
+          <a class="navlink block" href="#grades">Grades</a>
+          <a class="navlink block" href="#projects">Projects</a>
+          <a class="navlink block" href="#routines">Routines</a>
+          <a class="navlink block" href="#safety">Safety</a>
+          <a class="navlink block" href="#resources">Resources</a>
+          <a class="navlink block" href="#families">Families</a>
+          <a class="navlink block" href="#links">STEM Links</a>
+          <a class="navlink block col-span-2" href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Utility: Tailwind component-ish styles -->
+  <script>
+    // Add common navlink styles using classList at runtime (keeps HTML cleaner)
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".navlink").forEach(a => {
+        a.classList.add(
+          "rounded-xl","px-3","py-2","text-sm","font-semibold",
+          "text-slate-700","hover:text-ocean-900","hover:bg-ocean-50",
+          "focus:outline-none","focus:ring-4","focus:ring-ocean-200"
+        );
+      });
+    });
+  </script>
+
+  <main id="content" class="relative mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6">
+    <!-- Hero -->
+    <section id="top" class="relative">
+      <div class="grid items-center gap-8 lg:grid-cols-2">
+        <div class="relative">
+          <div class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ocean-800 shadow-soft ring-2 ring-ocean-200">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-accentGreen-500"></span>
+            Welcome to STEM!
+          </div>
+
+          <h1 class="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
+            Build. Code. Create. <span class="text-ocean-700">Together.</span>
+          </h1>
+
+          <p class="mt-4 max-w-xl text-lg leading-relaxed text-slate-700">
+            This is our one-stop STEM home for <span class="font-semibold">Grades 3–8</span> and families.
+            You’ll find projects, routines, safety expectations, and helpful links all in one bright and easy place.
+          </p>
+
+          <!-- Quick buttons -->
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#grades"
+               class="rounded-2xl bg-ocean-700 px-5 py-3 text-sm font-bold text-white shadow-soft hover:bg-ocean-800 focus:outline-none focus:ring-4 focus:ring-ocean-200">
+              Explore by Grade
+            </a>
+            <a href="#links"
+               class="rounded-2xl bg-white px-5 py-3 text-sm font-bold text-ocean-800 shadow-soft ring-2 ring-ocean-200 hover:bg-ocean-50 focus:outline-none focus:ring-4 focus:ring-ocean-200">
+              STEM Links
+            </a>
+            <a href="#routines"
+               class="rounded-2xl bg-accentOrange-500 px-5 py-3 text-sm font-bold text-white shadow-soft hover:bg-accentOrange-600 focus:outline-none focus:ring-4 focus:ring-accentOrange-200">
+              Routines & Expectations
+            </a>
+          </div>
+
+          <!-- Now Building -->
+          <div class="mt-8 rounded-3xl bg-white p-5 shadow-soft ring-2 ring-ocean-100">
+            <div class="flex items-start gap-3">
+              <div class="mt-1 grid h-10 w-10 place-items-center rounded-2xl bg-accentGreen-100 ring-2 ring-accentGreen-200">
+                <svg class="h-6 w-6 text-accentGreen-700" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10" stroke="currentColor" stroke-width="2"/>
+                  <path d="M7 20h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M9 15l1.5-2 2 1 2-3L17 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-extrabold text-slate-900">Now Building</p>
+                <p class="mt-1 text-sm leading-relaxed text-slate-700">
+                  <span class="font-semibold text-ocean-800">Unit Spotlight:</span>
+                  Sensors & Inputs/Outputs — exploring how devices “notice” the world and react with lights, sounds, motion, and code.
+                  <span class="text-slate-500">(Update this weekly!)</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero card: playful STEM tiles -->
+        <div class="relative">
+          <div class="rounded-[2rem] bg-white p-6 shadow-lift ring-2 ring-ocean-100">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-extrabold text-slate-900">STEM Superpowers</h2>
+              <span class="rounded-full bg-ocean-100 px-3 py-1 text-xs font-bold text-ocean-800 ring-2 ring-ocean-200">
+                We practice these daily
+              </span>
+            </div>
+
+            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+              <!-- tile -->
+              <div class="rounded-3xl border border-ocean-100 bg-ocean-50 p-4">
+                <div class="flex items-center gap-3">
+                  <span class="grid h-10 w-10 place-items-center rounded-2xl bg-ocean-700 text-white">
+                    <span class="text-lg">🧠</span>
+                  </span>
+                  <div>
+                    <p class="font-bold text-slate-900">Problem Solving</p>
+                    <p class="text-sm text-slate-700">Try, test, improve.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-3xl border border-ocean-100 bg-ocean-50 p-4">
+                <div class="flex items-center gap-3">
+                  <span class="grid h-10 w-10 place-items-center rounded-2xl bg-accentOrange-500 text-white">
+                    <span class="text-lg">🧩</span>
+                  </span>
+                  <div>
+                    <p class="font-bold text-slate-900">Design Thinking</p>
+                    <p class="text-sm text-slate-700">Plan → build → iterate.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-3xl border border-ocean-100 bg-ocean-50 p-4">
+                <div class="flex items-center gap-3">
+                  <span class="grid h-10 w-10 place-items-center rounded-2xl bg-accentGreen-500 text-white">
+                    <span class="text-lg">🤝</span>
+                  </span>
+                  <div>
+                    <p class="font-bold text-slate-900">Teamwork</p>
+                    <p class="text-sm text-slate-700">Share roles + ideas.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-3xl border border-ocean-100 bg-ocean-50 p-4">
+                <div class="flex items-center gap-3">
+                  <span class="grid h-10 w-10 place-items-center rounded-2xl bg-ocean-900 text-white">
+                    <span class="text-lg">🔍</span>
+                  </span>
+                  <div>
+                    <p class="font-bold text-slate-900">Curiosity</p>
+                    <p class="text-sm text-slate-700">Ask “why?” and “what if?”</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-3xl bg-white p-4 ring-2 ring-ocean-100">
+              <p class="text-sm font-bold text-slate-900">Quick norms we live by</p>
+              <ul class="mt-2 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
+                <li class="flex items-start gap-2"><span class="mt-0.5">✅</span>Be respectful + kind</li>
+                <li class="flex items-start gap-2"><span class="mt-0.5">✅</span>Hands off tools until instructions</li>
+                <li class="flex items-start gap-2"><span class="mt-0.5">✅</span>Share time + take turns</li>
+                <li class="flex items-start gap-2"><span class="mt-0.5">✅</span>Clean up like pros</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- floating badge -->
+          <div class="absolute -bottom-6 -left-6 hidden rounded-3xl bg-accentOrange-500 px-5 py-3 text-white shadow-lift ring-4 ring-white/70 sm:block">
+            <p class="text-xs font-bold uppercase tracking-wide">Tip</p>
+            <p class="text-sm font-extrabold">Ask for help early!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section template helper classes (purely Tailwind in HTML) -->
+    <div class="mt-12 grid gap-10">
+      <!-- About -->
+      <section id="about" class="scroll-mt-24 rounded-[2rem] bg-white p-6 shadow-soft ring-2 ring-ocean-100 sm:p-8">
+        <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+          <div class="max-w-3xl">
+            <h2 class="text-2xl font-black text-slate-900">About STEM (What we do here)</h2>
+            <p class="mt-3 text-base leading-relaxed text-slate-700">
+              In STEM, we explore how the world works by building, coding, designing, and testing ideas.
+              We learn through hands-on projects—sometimes messy, always thoughtful—and we celebrate
+              trying again when something doesn’t work (because that’s how engineers learn).
+            </p>
+            <div class="mt-5 grid gap-3 sm:grid-cols-3">
+              <div class="rounded-3xl bg-ocean-50 p-4 ring-2 ring-ocean-100">
+                <p class="font-extrabold text-ocean-800">Build</p>
+                <p class="mt-1 text-sm text-slate-700">Models, prototypes, circuits, creations</p>
+              </div>
+              <div class="rounded-3xl bg-ocean-50 p-4 ring-2 ring-ocean-100">
+                <p class="font-extrabold text-ocean-800">Code</p>
+                <p class="mt-1 text-sm text-slate-700">Block coding, logic, debugging</p>
+              </div>
+              <div class="rounded-3xl bg-ocean-50 p-4 ring-2 ring-ocean-100">
+                <p class="font-extrabold text-ocean-800">Create</p>
+                <p class="mt-1 text-sm text-slate-700">Design with purpose and creativity</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full md:max-w-sm">
+            <div class="rounded-3xl border border-ocean-100 bg-gradient-to-br from-ocean-50 to-white p-5">
+              <p class="text-sm font-extrabold text-slate-900">Typical class flow (quick)</p>
+              <ol class="mt-3 space-y-2 text-sm text-slate-700">
+                <li class="flex gap-2"><span class="font-black text-ocean-700">1.</span>Warm-up / mini-lesson</li>
+                <li class="flex gap-2"><span class="font-black text-ocean-700">2.</span>Build / code time</li>
+                <li class="flex gap-2"><span class="font-black text-ocean-700">3.</span>Share + reflect</li>
+                <li class="flex gap-2"><span class="font-black text-ocean-700">4.</span>Cleanup (team points!)</li>
+              </ol>
+              <p class="mt-4 text-xs text-slate-600">
+                Families: ask your student what they built, tested, or improved today.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grades -->
+      <section id="grades" class="scroll-mt-24 rounded-[2rem] bg-white p-6 shadow-soft ring-2 ring-ocean-100 sm:p-8">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900">Grades (3–8)</h2>
+            <p class="mt-2 text-slate-700">Click a grade band for unit info and “If you were absent…” steps.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button class="chip" data-tab="g3_4">Grades 3–4</button>
+            <button class="chip" data-tab="g5_6">Grades 5–6</button>
+            <button class="chip" data-tab="g7_8">Grades 7–8</button>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-3xl bg-ocean-50 p-4 ring-2 ring-ocean-100">
+          <!-- Tab panels -->
+          <div id="tab-g3_4" class="tabpanel">
+            <div class="grid gap-4 md:grid-cols-3">
+              <div class="rounded-3xl bg-white p-5 shadow-soft ring-2 ring-ocean-100">
+                <p class="text-sm font-extrabold text-ocean-800">Current unit</p>
+                <p class="mt-1 text-lg font-black text-slate-900">Sensors & Simple Systems</p>
+                <p class="mt-2 text-sm text-slate-700">Inputs → outputs using everyday examples.</p>
+              </div>
+              <div class="rounded-3xl bg-white p-5 shadow-soft ring-2 ring-ocean-100">
+                <p class="text-sm font-extrabold text-ocean-800">You should be able to…</p>
+                <ul class="mt-2 list-disc pl-5 text-sm text-slate-700">
+                  <li>Name a sensor and what it detects</li>
+                  <li>Explain input vs output</li>
+                  <li>Work with a partner and share roles</li>
+                </ul>
+              </div>
+              <div class="rounded-3xl bg-white p-5 shadow-soft ring-2 ring-ocean-100">
+                <p class="text-sm font-extrabold text-ocean-800">If you were absent…</p>
+                <ol class="mt-2 list-decimal pl-5 text-sm text-slate-700">
+                  <li>Check the “Resources” page for the mini-lesson</li>
+                  <li>Complete the quick reflection</li>
+                  <li>Ask a teammate what step we’re on</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-g5_6" class="tabpanel hidden">
+            <div class="grid gap-4 md:grid-cols-3">
+              <div class="rounded-3xl bg-white p-5 shadow-soft ring-2 ring-ocean-100">
+                <p class="text-sm font-extrabold text-ocean-800">Current unit</p>
+                <p class="mt-1 text-lg font-black text-slate-900">Coding + Design Challenges</p>
+                <p class="mt-2 text-sm text-slate-700">Algorithms, debugging, and creative builds.</p>
+              </div>
+              <div class="rounded-3xl bg-white p-5 shadow-soft ring-2 ring-ocean-100">
+                <p class="text-sm font-extrabold text-ocean-800">You should be able to…</p>
+                <ul class="mt-2 list-disc pl-5 text-sm text-slate-700">
+                  <li>Plan with a sketch or storyboard</li>
+                  <li>Use loops/conditions appropriately</li>
+                  <li>Explain how your design improved</li>
+                </ul>
+              </div>
+              <div class="rounded-3xl bg-white p-5 shadow-soft ring-2 ring-ocean-100">
+                <p class="text-sm font-extrabold text-ocean-800">If you were absent…</p>
+                <ol class="mt-2 list-decimal pl-5 text-sm text-slate-700">
+                  <li>Open the project checklist</li>
+                  <li>Watch the how-to video</li>
+                  <li>Submit your plan when ready</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-g7_8" class="tabpanel hidden">
+            <div class="grid gap-4 md:grid-cols-3">
+              <div class="rounded-3xl bg-white p-5 shadow-soft ring-2 ring-ocean-100">
+                <p class="text-sm font-extrabold text-ocean-800">Current unit</p>
+                <p class="mt-1 text-lg font-black text-slate-900">Engineering + Systems</p>
+                <p class="mt-2 text-sm text-slate-700">Prototype, test data, refine, present.</p>
+              </div>
+              <div class="rounded-3xl bg-white p-5 shadow-soft ring-2 ring-ocean-100">
+                <p class="text-sm font-extrabold text-ocean-800">You should be able to…</p>
+                <ul class="mt-2 list-disc pl-5 text-sm text-slate-700">
+                  <li>Define constraints + success criteria</li>
+                  <li>Document iterations with evidence</li>
+                  <li>Collaborate with accountability</li>
+                </ul>
+              </div>
+              <div class="rounded-3xl bg-white p-5 shadow-soft ring-2 ring-ocean-100">
+                <p class="text-sm font-extrabold text-ocean-800">If you were absent…</p>
+                <ol class="mt-2 list-decimal pl-5 text-sm text-slate-700">
+                  <li>Read the project brief</li>
+                  <li>Review the rubric</li>
+                  <li>Join your team’s next checkpoint</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-4 text-sm text-slate-600">
+          Teacher tip: Replace the unit names above each quarter and keep the “absent steps” consistent.
+        </p>
+      </section>
+
+      <!-- Projects Portfolio -->
+      <section id="projects" class="scroll-mt-24 rounded-[2rem] bg-white p-6 shadow-soft ring-2 ring-ocean-100 sm:p-8">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900">Projects Portfolio</h2>
+            <p class="mt-2 text-slate-700">A quick look at the kinds of things we design, build, and code.</p>
+          </div>
+          <span class="rounded-full bg-accentGreen-100 px-4 py-2 text-sm font-bold text-accentGreen-800 ring-2 ring-accentGreen-200">
+            Add photos anytime
+          </span>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <!-- Card 1 -->
+          <article class="group rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100 hover:bg-white hover:shadow-soft">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-lg font-black text-slate-900">Build & Test</h3>
+              <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-ocean-800 ring-2 ring-ocean-100">Engineering</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-700">
+              Prototypes that improve through multiple tries—because iteration is the real magic.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-2 text-xs font-bold">
+              <li class="rounded-full bg-ocean-100 px-3 py-1 text-ocean-800">constraints</li>
+              <li class="rounded-full bg-ocean-100 px-3 py-1 text-ocean-800">testing</li>
+              <li class="rounded-full bg-ocean-100 px-3 py-1 text-ocean-800">redesign</li>
+            </ul>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="group rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100 hover:bg-white hover:shadow-soft">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-lg font-black text-slate-900">Code & Debug</h3>
+              <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-ocean-800 ring-2 ring-ocean-100">Computer Science</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-700">
+              Algorithms, loops, and fixes—debugging is a superpower we practice.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-2 text-xs font-bold">
+              <li class="rounded-full bg-accentGreen-100 px-3 py-1 text-accentGreen-800">loops</li>
+              <li class="rounded-full bg-accentGreen-100 px-3 py-1 text-accentGreen-800">conditions</li>
+              <li class="rounded-full bg-accentGreen-100 px-3 py-1 text-accentGreen-800">logic</li>
+            </ul>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="group rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100 hover:bg-white hover:shadow-soft">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-lg font-black text-slate-900">Design & Create</h3>
+              <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-ocean-800 ring-2 ring-ocean-100">STEAM</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-700">
+              Creative problem solving with purpose—design choices that match the goal.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-2 text-xs font-bold">
+              <li class="rounded-full bg-accentOrange-100 px-3 py-1 text-accentOrange-800">CAD</li>
+              <li class="rounded-full bg-accentOrange-100 px-3 py-1 text-accentOrange-800">prototypes</li>
+              <li class="rounded-full bg-accentOrange-100 px-3 py-1 text-accentOrange-800">presentation</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="mt-6 rounded-3xl border border-ocean-100 bg-white p-5">
+          <p class="text-sm font-extrabold text-slate-900">Add a project gallery later</p>
+          <p class="mt-1 text-sm text-slate-700">
+            Drop in photos (or student work screenshots). Captions can include: problem, materials, constraints, and what changed after testing.
+          </p>
+        </div>
+      </section>
+
+      <!-- Routines & Expectations -->
+      <section id="routines" class="scroll-mt-24 rounded-[2rem] bg-white p-6 shadow-soft ring-2 ring-ocean-100 sm:p-8">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900">Classroom Routines & Expectations</h2>
+            <p class="mt-2 text-slate-700">Clear routines = more build time. 💪</p>
+          </div>
+          <span class="rounded-full bg-ocean-100 px-4 py-2 text-sm font-bold text-ocean-800 ring-2 ring-ocean-200">
+            Team points for cleanup!
+          </span>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100">
+            <h3 class="text-lg font-black text-slate-900">Routines</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="mt-0.5">🧺</span><span><span class="font-bold">Supplies:</span> Get what you need, then start right away.</span></li>
+              <li class="flex gap-2"><span class="mt-0.5">🧑‍🤝‍🧑</span><span><span class="font-bold">Roles:</span> Everyone contributes and rotates jobs.</span></li>
+              <li class="flex gap-2"><span class="mt-0.5">🧹</span><span><span class="font-bold">Cleanup:</span> Put things back correctly, wipe tables, floor check.</span></li>
+              <li class="flex gap-2"><span class="mt-0.5">📤</span><span><span class="font-bold">Turn-in:</span> Submit links/files the way the assignment asks.</span></li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100">
+            <h3 class="text-lg font-black text-slate-900">Grading basics</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="mt-0.5">⭐</span><span><span class="font-bold">Participation:</span> effort, focus, teamwork</span></li>
+              <li class="flex gap-2"><span class="mt-0.5">🧼</span><span><span class="font-bold">Cleanup:</span> everyone helps (table + floor)</span></li>
+              <li class="flex gap-2"><span class="mt-0.5">📋</span><span><span class="font-bold">Rubrics:</span> projects are scored by skills + reflection</span></li>
+              <li class="flex gap-2"><span class="mt-0.5">🧠</span><span><span class="font-bold">Growth:</span> improving from feedback matters</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-3xl bg-white p-5 ring-2 ring-accentOrange-200">
+          <div class="flex items-start gap-3">
+            <div class="grid h-10 w-10 place-items-center rounded-2xl bg-accentOrange-500 text-white">
+              <span class="text-lg">📣</span>
+            </div>
+            <div>
+              <p class="font-extrabold text-slate-900">Voice level quick guide</p>
+              <p class="mt-1 text-sm text-slate-700">
+                We use “helpful” voices — calm enough for everyone to think, loud enough to collaborate.
+                <span class="font-semibold text-accentOrange-700">If you’re not sure, lower it one level.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Safety -->
+      <section id="safety" class="scroll-mt-24 rounded-[2rem] bg-white p-6 shadow-soft ring-2 ring-ocean-100 sm:p-8">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900">STEM Lab Safety</h2>
+            <p class="mt-2 text-slate-700">Tools are awesome. Safety makes them stay awesome.</p>
+          </div>
+          <span class="rounded-full bg-accentGreen-100 px-4 py-2 text-sm font-bold text-accentGreen-800 ring-2 ring-accentGreen-200">
+            Safety first, always
+          </span>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <div class="rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100">
+            <h3 class="text-lg font-black text-slate-900">General</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="mt-0.5">🧠</span>Listen the first time</li>
+              <li class="flex gap-2"><span class="mt-0.5">👟</span>Walk (no running)</li>
+              <li class="flex gap-2"><span class="mt-0.5">🧤</span>Use tools as taught</li>
+              <li class="flex gap-2"><span class="mt-0.5">🙋</span>Ask before touching machines</li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100">
+            <h3 class="text-lg font-black text-slate-900">Machines</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="mt-0.5">🖨️</span>3D printers: hands off while running</li>
+              <li class="flex gap-2"><span class="mt-0.5">🔥</span>Laser: teacher-only operation</li>
+              <li class="flex gap-2"><span class="mt-0.5">✂️</span>Cutters/tools: carry safely, store properly</li>
+              <li class="flex gap-2"><span class="mt-0.5">🔌</span>Electronics: power off before changing wires</li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100">
+            <h3 class="text-lg font-black text-slate-900">Lab mindset</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="mt-0.5">🧼</span>Clean workspace = safe workspace</li>
+              <li class="flex gap-2"><span class="mt-0.5">🧯</span>Report issues immediately</li>
+              <li class="flex gap-2"><span class="mt-0.5">🧵</span>Hair/strings secured when needed</li>
+              <li class="flex gap-2"><span class="mt-0.5">🧪</span>Protect eyes when told</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-3xl bg-white p-5 ring-2 ring-ocean-200">
+          <p class="text-sm font-extrabold text-slate-900">Families</p>
+          <p class="mt-1 text-sm text-slate-700">
+            We practice safety as a skill—just like coding. Students earn trust by following procedures consistently.
+          </p>
+        </div>
+      </section>
+
+      <!-- Student Resources -->
+      <section id="resources" class="scroll-mt-24 rounded-[2rem] bg-white p-6 shadow-soft ring-2 ring-ocean-100 sm:p-8">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900">Student Resources</h2>
+            <p class="mt-2 text-slate-700">Everything you need to keep learning (and fixing!).</p>
+          </div>
+          <span class="rounded-full bg-ocean-100 px-4 py-2 text-sm font-bold text-ocean-800 ring-2 ring-ocean-200">
+            One-stop shop
+          </span>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100">
+            <h3 class="text-lg font-black text-slate-900">How-to videos</h3>
+            <p class="mt-2 text-sm text-slate-700">
+              Add your links here (Google Drive, YouTube, Loom, etc.)
+            </p>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li>
+                <a href="#" class="font-bold text-ocean-800 underline decoration-ocean-300 underline-offset-4 hover:text-ocean-900">
+                  ▶️ How to submit a project link
+                </a>
+              </li>
+              <li>
+                <a href="#" class="font-bold text-ocean-800 underline decoration-ocean-300 underline-offset-4 hover:text-ocean-900">
+                  ▶️ Debugging tips (the “3 checks”)
+                </a>
+              </li>
+              <li>
+                <a href="#" class="font-bold text-ocean-800 underline decoration-ocean-300 underline-offset-4 hover:text-ocean-900">
+                  ▶️ Tinkercad basics (move, size, group)
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100">
+            <h3 class="text-lg font-black text-slate-900">Troubleshooting</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="mt-0.5">🔐</span><span><span class="font-bold">Login issues:</span> try again, then tell the teacher.</span></li>
+              <li class="flex gap-2"><span class="mt-0.5">🧩</span><span><span class="font-bold">Code won’t run:</span> check blocks, check connections, check directions.</span></li>
+              <li class="flex gap-2"><span class="mt-0.5">💾</span><span><span class="font-bold">Lost work:</span> check recent files and naming rules.</span></li>
+              <li class="flex gap-2"><span class="mt-0.5">🧠</span><span><span class="font-bold">Stuck:</span> ask a teammate, then ask the teacher (show what you tried).</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <div class="rounded-3xl bg-white p-5 ring-2 ring-accentGreen-200">
+            <p class="text-sm font-extrabold text-slate-900">Templates</p>
+            <p class="mt-1 text-sm text-slate-700">Planning sheet • Reflection sheet • Checklist</p>
+          </div>
+          <div class="rounded-3xl bg-white p-5 ring-2 ring-accentOrange-200">
+            <p class="text-sm font-extrabold text-slate-900">Engineering process</p>
+            <p class="mt-1 text-sm text-slate-700">Ask • Imagine • Plan • Create • Improve</p>
+          </div>
+          <div class="rounded-3xl bg-white p-5 ring-2 ring-ocean-200">
+            <p class="text-sm font-extrabold text-slate-900">Digital citizenship</p>
+            <p class="mt-1 text-sm text-slate-700">Be safe • Be kind • Be responsible</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Families / Parent Info -->
+      <section id="families" class="scroll-mt-24 rounded-[2rem] bg-white p-6 shadow-soft ring-2 ring-ocean-100 sm:p-8">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900">Family / Parent Info</h2>
+            <p class="mt-2 text-slate-700">How you can support STEM learning without doing the work for them.</p>
+          </div>
+          <span class="rounded-full bg-accentOrange-100 px-4 py-2 text-sm font-bold text-accentOrange-800 ring-2 ring-accentOrange-200">
+            Helpful + hands-off
+          </span>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100">
+            <h3 class="text-lg font-black text-slate-900">How families can help</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="mt-0.5">💬</span>Ask: “What problem were you solving?”</li>
+              <li class="flex gap-2"><span class="mt-0.5">📝</span>Ask: “What did you change after testing?”</li>
+              <li class="flex gap-2"><span class="mt-0.5">⏳</span>Encourage effort: “Try one more idea.”</li>
+              <li class="flex gap-2"><span class="mt-0.5">📷</span>Celebrate progress: a photo + caption</li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100">
+            <h3 class="text-lg font-black text-slate-900">FAQ</h3>
+            <details class="mt-3 rounded-2xl bg-white p-4 ring-2 ring-ocean-100">
+              <summary class="cursor-pointer text-sm font-bold text-ocean-800">Why doesn’t my child bring something home every week?</summary>
+              <p class="mt-2 text-sm text-slate-700">
+                Many projects are multi-day builds, digital designs, or prototypes that need time to test and improve.
+              </p>
+            </details>
+            <details class="mt-3 rounded-2xl bg-white p-4 ring-2 ring-ocean-100">
+              <summary class="cursor-pointer text-sm font-bold text-ocean-800">What if my child is absent on a build day?</summary>
+              <pp class="mt-2 text-sm text-slate-700">
+                They can follow the “If you were absent…” steps on the grade page and rejoin at the next checkpoint.
+              </p>
+            </details>
+            <details class="mt-3 rounded-2xl bg-white p-4 ring-2 ring-ocean-100">
+              <summary class="cursor-pointer text-sm font-bold text-ocean-800">Can I see my child’s work?</summary>
+              <p class="mt-2 text-sm text-slate-700">
+                Yes! Look for portfolio updates or ask your student to show you their digital project link.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-3xl bg-white p-5 ring-2 ring-ocean-200">
+          <p class="text-sm font-extrabold text-slate-900">Optional: Wish List / Volunteers</p>
+          <p class="mt-1 text-sm text-slate-700">
+            Add a short list of consumables or ways families can help (donations, guest speakers, career chats).
+          </p>
+        </div>
+      </section>
+
+      <!-- STEM Links (Room for 6) -->
+      <section id="links" class="scroll-mt-24 rounded-[2rem] bg-white p-6 shadow-soft ring-2 ring-ocean-100 sm:p-8">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900">STEM Links</h2>
+            <p class="mt-2 text-slate-700">Six quick links to our most-used tools. Replace the URLs and labels.</p>
+          </div>
+          <span class="rounded-full bg-accentGreen-100 px-4 py-2 text-sm font-bold text-accentGreen-800 ring-2 ring-accentGreen-200">
+            Room for 6 links
+          </span>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <!-- Link card template x6 -->
+          <a href="#" class="group rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100 hover:bg-white hover:shadow-soft focus:outline-none focus:ring-4 focus:ring-ocean-200">
+            <div class="flex items-center gap-3">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-ocean-700 text-white">
+                <span class="text-xl">🧊</span>
+              </span>
+              <div>
+                <p class="font-black text-slate-900 group-hover:text-ocean-800">Link #1</p>
+                <p class="text-sm text-slate-700">Tool name goes here</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">Short description (1 sentence).</p>
+          </a>
+
+          <a href="#" class="group rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100 hover:bg-white hover:shadow-soft focus:outline-none focus:ring-4 focus:ring-ocean-200">
+            <div class="flex items-center gap-3">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-accentOrange-500 text-white">
+                <span class="text-xl">🛠️</span>
+              </span>
+              <div>
+                <p class="font-black text-slate-900 group-hover:text-ocean-800">Link #2</p>
+                <p class="text-sm text-slate-700">Tool name goes here</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">Short description (1 sentence).</p>
+          </a>
+
+          <a href="#" class="group rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100 hover:bg-white hover:shadow-soft focus:outline-none focus:ring-4 focus:ring-ocean-200">
+            <div class="flex items-center gap-3">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-accentGreen-500 text-white">
+                <span class="text-xl">🤖</span>
+              </span>
+              <div>
+                <p class="font-black text-slate-900 group-hover:text-ocean-800">Link #3</p>
+                <p class="text-sm text-slate-700">Tool name goes here</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">Short description (1 sentence).</p>
+          </a>
+
+          <a href="#" class="group rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100 hover:bg-white hover:shadow-soft focus:outline-none focus:ring-4 focus:ring-ocean-200">
+            <div class="flex items-center gap-3">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-ocean-900 text-white">
+                <span class="text-xl">🧱</span>
+              </span>
+              <div>
+                <p class="font-black text-slate-900 group-hover:text-ocean-800">Link #4</p>
+                <p class="text-sm text-slate-700">Tool name goes here</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">Short description (1 sentence).</p>
+          </a>
+
+          <a href="#" class="group rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100 hover:bg-white hover:shadow-soft focus:outline-none focus:ring-4 focus:ring-ocean-200">
+            <div class="flex items-center gap-3">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-accentOrange-700 text-white">
+                <span class="text-xl">🎨</span>
+              </span>
+              <div>
+                <p class="font-black text-slate-900 group-hover:text-ocean-800">Link #5</p>
+                <p class="text-sm text-slate-700">Tool name goes here</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">Short description (1 sentence).</p>
+          </a>
+
+          <a href="#" class="group rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100 hover:bg-white hover:shadow-soft focus:outline-none focus:ring-4 focus:ring-ocean-200">
+            <div class="flex items-center gap-3">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-accentGreen-700 text-white">
+                <span class="text-xl">🧠</span>
+              </span>
+              <div>
+                <p class="font-black text-slate-900 group-hover:text-ocean-800">Link #6</p>
+                <p class="text-sm text-slate-700">Tool name goes here</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">Short description (1 sentence).</p>
+          </a>
+        </div>
+
+        <div class="mt-6 rounded-3xl bg-white p-5 ring-2 ring-ocean-200">
+          <p class="text-sm font-extrabold text-slate-900">Pro tip</p>
+          <p class="mt-1 text-sm text-slate-700">
+            Make link names student-friendly (example: “Tinkercad — 3D Design” rather than just “Tinkercad”).
+          </p>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="scroll-mt-24 rounded-[2rem] bg-white p-6 shadow-soft ring-2 ring-ocean-100 sm:p-8">
+        <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+          <div class="max-w-2xl">
+            <h2 class="text-2xl font-black text-slate-900">Contact / Help</h2>
+            <p class="mt-2 text-slate-700">
+              Questions? Reach out. For the fastest help, include your student’s name, grade, and a quick description.
+            </p>
+
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100">
+                <p class="text-sm font-extrabold text-slate-900">Teacher</p>
+                <p class="mt-1 text-sm text-slate-700">
+                  <span class="font-bold">Name:</span> ______________________
+                </p>
+                <p class="mt-1 text-sm text-slate-700">
+                  <span class="font-bold">Email:</span>
+                  <a class="font-bold text-ocean-800 underline decoration-ocean-300 underline-offset-4 hover:text-ocean-900" href="mailto:teacher@email.com">
+                    teacher@email.com
+                  </a>
+                </p>
+              </div>
+
+              <div class="rounded-3xl bg-ocean-50 p-5 ring-2 ring-ocean-100">
+                <p class="text-sm font-extrabold text-slate-900">Response time</p>
+                <p class="mt-1 text-sm text-slate-700">
+                  Typically within <span class="font-bold">24–48 hours</span> on school days.
+                </p>
+                <p class="mt-3 text-xs text-slate-600">
+                  For device/login issues, contact school tech support (if applicable).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full md:max-w-sm">
+            <div class="rounded-3xl bg-gradient-to-br from-ocean-50 to-white p-5 ring-2 ring-ocean-100">
+              <p class="text-sm font-extrabold text-slate-900">Quick message checklist</p>
+              <ul class="mt-3 space-y-2 text-sm text-slate-700">
+                <li class="flex gap-2"><span class="mt-0.5">✅</span>Student name + grade</li>
+                <li class="flex gap-2"><span class="mt-0.5">✅</span>What assignment/project</li>
+                <li class="flex gap-2"><span class="mt-0.5">✅</span>What they already tried</li>
+                <li class="flex gap-2"><span class="mt-0.5">✅</span>Screenshot if helpful</li>
+              </ul>
+              <a href="#top"
+                 class="mt-5 inline-flex w-full items-center justify-center rounded-2xl bg-ocean-700 px-5 py-3 text-sm font-bold text-white shadow-soft hover:bg-ocean-800 focus:outline-none focus:ring-4 focus:ring-ocean-200">
+                Back to Top
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-12 rounded-[2rem] bg-white/80 p-6 text-center shadow-soft ring-2 ring-ocean-100">
+      <p class="text-sm font-semibold text-slate-700">
+        STEM Classroom • Grades 3–8 • Build, Code, Create
+      </p>
+      <p class="mt-1 text-xs text-slate-600">
+        Update this page as your projects change — the best classroom websites are living documents.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Minimal JS: mobile menu, tabs, jump dialog -->
+  <script>
+    // Mobile nav toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener("click", () => {
+        const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+        menuBtn.setAttribute("aria-expanded", String(!isOpen));
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Close menu when clicking a link
+      mobileMenu.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    // Tabs for Grades section
+    const chipBase = [
+      "rounded-full","px-4","py-2","text-sm","font-extrabold",
+      "shadow-soft","focus:outline-none","focus:ring-4"
+    ];
+    const chipActive = ["bg-ocean-700","text-white","focus:ring-ocean-200"];
+    const chipInactive = ["bg-white","text-ocean-800","ring-2","ring-ocean-200","hover:bg-ocean-50","focus:ring-ocean-200"];
+
+    function styleChip(btn, active) {
+      btn.className = ""; // reset
+      chipBase.forEach(c => btn.classList.add(c));
+      (active ? chipActive : chipInactive).forEach(c => btn.classList.add(c));
+    }
+
+    const chips = document.querySelectorAll(".chip");
+    const panels = document.querySelectorAll(".tabpanel");
+
+    function activateTab(key) {
+      panels.forEach(p => {
+        p.classList.toggle("hidden", p.id !== `tab-${key}`);
+      });
+      chips.forEach(btn => styleChip(btn, btn.dataset.tab === key));
+    }
+
+    chips.forEach(btn => {
+      btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+    });
+
+    // Default active tab
+    if (chips.length) activateTab("g3_4");
+
+    // Jump-to-section (simple prompt)
+    const jumpBtn = document.getElementById("jumpBtn");
+    if (jumpBtn) {
+      jumpBtn.addEventListener("click", () => {
+        const sections = [
+          { id: "about", label: "About STEM" },
+          { id: "grades", label: "Grades" },
+          { id: "projects", label: "Projects Portfolio" },
+          { id: "routines", label: "Routines & Expectations" },
+          { id: "safety", label: "Safety" },
+          { id: "resources", label: "Student Resources" },
+          { id: "families", label: "Family / Parent Info" },
+          { id: "links", label: "STEM Links" },
+          { id: "contact", label: "Contact" }
+        ];
+
+        const menu = sections.map((s, i) => `${i + 1}. ${s.label}`).join("\n");
+        const choice = prompt(`Jump to:\n\n${menu}\n\nType a number (1-${sections.length})`);
+        const idx = Number(choice) - 1;
+        if (!Number.isNaN(idx) && sections[idx]) {
+          document.getElementById(sections[idx].id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
